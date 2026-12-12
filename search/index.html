@@ -3,21 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Global search UI (placeholder).">
+  <meta name="description" content="Search pages on Nolan Law’s site.">
+  <meta name="theme-color" content="#0c0b09">
   <title>Search | Nolan Law</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <script>(function(){try{var s=localStorage.getItem("nl-theme");document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
-  <header id="site-header" class="site"></header>
-  <nav id="site-nav"></nav>
-  <main class="container">
-    <h1>Search</h1>
-    <p class="kicker">Add client-side search later.</p>
-<section class="card"><p>[Search UI will go here.]</p></section>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="eyebrow"><span>Search</span></p>
+      <h1>Find a page.</h1>
+      <p class="lede">This searches titles and short descriptions shipped with the site. It does not send the query anywhere.</p>
+    </div>
+    <div class="wrap">
+      <form class="toolbar" role="search" id="search-form">
+        <label for="q">Query</label>
+        <input id="q" type="search" name="q" placeholder="Try Windburn, grades, cube">
+        <span class="meta" id="search-count" aria-live="polite"></span>
+      </form>
+      <ul class="search-results" id="results"></ul>
+    </div>
   </main>
   <footer id="site-footer"></footer>
   <script>window.SITE = {"root":"../","section":"Search","title":"Search"};</script>
   <script src="../js/layout.js"></script>
+  <script src="../js/bg.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/search-index.js"></script>
+  <script>
+    (function () {
+      const input = document.getElementById("q");
+      const list = document.getElementById("results");
+      const count = document.getElementById("search-count");
+      const root = (window.SITE && window.SITE.root) || "";
+      const index = window.SEARCH_INDEX || [];
+      function render(query) {
+        const q = query.trim().toLowerCase();
+        const hits = index.filter((row) => !q || (row[0] + " " + row[2]).toLowerCase().includes(q));
+        list.replaceChildren();
+        if (!hits.length) {
+          const li = document.createElement("li");
+          li.className = "empty";
+          li.textContent = "No pages match that search.";
+          list.appendChild(li);
+        }
+        hits.forEach((row) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.className = "card";
+          a.href = root + row[1];
+          const h = document.createElement("h3");
+          h.textContent = row[0];
+          const p = document.createElement("p");
+          p.textContent = row[2];
+          a.append(h, p);
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+        count.textContent = hits.length + (hits.length === 1 ? " page" : " pages");
+      }
+      input.addEventListener("input", () => render(input.value));
+      document.getElementById("search-form").addEventListener("submit", (event) => event.preventDefault());
+      const params = new URLSearchParams(location.search);
+      if (params.get("q")) input.value = params.get("q");
+      render(input.value);
+      input.focus();
+    })();
+  </script>
 </body>
 </html>

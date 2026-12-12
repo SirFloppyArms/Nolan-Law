@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accessibility notes for this site.">
+  <meta name="theme-color" content="#0c0b09">
+  <title>Accessibility | Nolan Law</title>
+  <script>(function(){try{var s=localStorage.getItem("nl-theme");document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="eyebrow"><span>Accessibility</span></p>
+      <h1>Built to be used, not just watched.</h1>
+    </div>
+    <div class="wrap prose">
+      <ul>
+        <li>Pages use landmarks: header, navigation, main, footer, and a skip link.</li>
+        <li>The menu is a dialog. Escape closes it, and Tab stays inside while it is open.</li>
+        <li>The theme control is a button with a name that changes with the theme. The choice is saved on this device.</li>
+        <li>The animated background stops when the system asks for reduced motion, and reveal motion is turned off in that case.</li>
+        <li>Tables can be sorted from the keyboard. Result details open in a dialog that closes with Escape.</li>
+        <li>Text is meant to meet contrast in both themes. If a page fails for you, email <a href="mailto:nolan.law@yahoo.com">nolan.law@yahoo.com</a>.</li>
+      </ul>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script>window.SITE = {"root":"","section":"","title":"Accessibility"};</script>
+  <script src="js/layout.js"></script>
+  <script src="js/bg.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

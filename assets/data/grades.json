@@ -1,205 +1,379 @@
 [
   {
-    "year": "2015–2016",
+    "year": "2015\u20132016",
     "grade_level": 1,
     "overall_average": "90.37%",
     "top_subject": "Math",
-    "notes": "Placeholder for Grade 1 notes",
+    "notes": "",
     "subjects": [
-      { "name": "English", "grade": "80%" },
-      { "name": "French", "grade": "90%" },
-      { "name": "Math", "grade": "100%" },
-      { "name": "Science", "grade": "91.7%" },
-      { "name": "Social Studies", "grade": "91.7%" },
-      { "name": "Music", "grade": "87.5%" },
-      { "name": "Gym", "grade": "91.7%" }
+      {
+        "name": "English",
+        "grade": "80%"
+      },
+      {
+        "name": "French",
+        "grade": "90%"
+      },
+      {
+        "name": "Math",
+        "grade": "100%"
+      },
+      {
+        "name": "Science",
+        "grade": "91.7%"
+      },
+      {
+        "name": "Social Studies",
+        "grade": "91.7%"
+      },
+      {
+        "name": "Music",
+        "grade": "87.5%"
+      },
+      {
+        "name": "Gym",
+        "grade": "91.7%"
+      }
     ]
   },
   {
-    "year": "2016–2017",
+    "year": "2016\u20132017",
     "grade_level": 2,
     "overall_average": "86.43%",
     "top_subject": "Music",
-    "notes": "Placeholder for Grade 2 notes",
+    "notes": "",
     "subjects": [
-      { "name": "English", "grade": "85%" },
-      { "name": "French", "grade": "70%" },
-      { "name": "Math", "grade": "91.7%" },
-      { "name": "Science", "grade": "83.3%" },
-      { "name": "Social Studies", "grade": "83.3%" },
-      { "name": "Music", "grade": "100%" },
-      { "name": "Gym", "grade": "91.7%" }
+      {
+        "name": "English",
+        "grade": "85%"
+      },
+      {
+        "name": "French",
+        "grade": "70%"
+      },
+      {
+        "name": "Math",
+        "grade": "91.7%"
+      },
+      {
+        "name": "Science",
+        "grade": "83.3%"
+      },
+      {
+        "name": "Social Studies",
+        "grade": "83.3%"
+      },
+      {
+        "name": "Music",
+        "grade": "100%"
+      },
+      {
+        "name": "Gym",
+        "grade": "91.7%"
+      }
     ]
   },
   {
-    "year": "2017–2018",
+    "year": "2017\u20132018",
     "grade_level": 3,
     "overall_average": "93.70%",
     "top_subject": "Math, Science",
-    "notes": "Placeholder for Grade 3 notes",
+    "notes": "",
     "subjects": [
-      { "name": "English", "grade": "95%" },
-      { "name": "French", "grade": "90%" },
-      { "name": "Math", "grade": "100%" },
-      { "name": "Science", "grade": "100%" },
-      { "name": "Social Studies", "grade": "91.7%" },
-      { "name": "Music", "grade": "87.5%" },
-      { "name": "Gym", "grade": "91.7%" }
+      {
+        "name": "English",
+        "grade": "95%"
+      },
+      {
+        "name": "French",
+        "grade": "90%"
+      },
+      {
+        "name": "Math",
+        "grade": "100%"
+      },
+      {
+        "name": "Science",
+        "grade": "100%"
+      },
+      {
+        "name": "Social Studies",
+        "grade": "91.7%"
+      },
+      {
+        "name": "Music",
+        "grade": "87.5%"
+      },
+      {
+        "name": "Gym",
+        "grade": "91.7%"
+      }
     ]
   },
   {
-    "year": "2018–2019",
+    "year": "2018\u20132019",
     "grade_level": 4,
     "overall_average": "88.39%",
     "top_subject": "Math",
-    "notes": "Placeholder for Grade 4 notes",
+    "notes": "",
     "subjects": [
-      { "name": "English", "grade": "90%" },
-      { "name": "French", "grade": "85%" },
-      { "name": "Math", "grade": "100%" },
-      { "name": "Science", "grade": "83.3%" },
-      { "name": "Social Studies", "grade": "83.3%" },
-      { "name": "Music", "grade": "93.8%" },
-      { "name": "Gym", "grade": "83.3%" }
+      {
+        "name": "English",
+        "grade": "90%"
+      },
+      {
+        "name": "French",
+        "grade": "85%"
+      },
+      {
+        "name": "Math",
+        "grade": "100%"
+      },
+      {
+        "name": "Science",
+        "grade": "83.3%"
+      },
+      {
+        "name": "Social Studies",
+        "grade": "83.3%"
+      },
+      {
+        "name": "Music",
+        "grade": "93.8%"
+      },
+      {
+        "name": "Gym",
+        "grade": "83.3%"
+      }
     ]
   },
   {
-    "year": "2019–2020",
+    "year": "2019\u20132020",
     "grade_level": 5,
     "overall_average": "97.93%",
     "top_subject": "English, French, Math, Social Studies, Gym",
-    "notes": "Placeholder for Grade 5 notes",
+    "notes": "",
     "subjects": [
-      { "name": "English", "grade": "100%" },
-      { "name": "French", "grade": "100%" },
-      { "name": "Math", "grade": "100%" },
-      { "name": "Science", "grade": "91.7%" },
-      { "name": "Social Studies", "grade": "100%" },
-      { "name": "Music", "grade": "93.8%" },
-      { "name": "Gym", "grade": "100%" }
+      {
+        "name": "English",
+        "grade": "100%"
+      },
+      {
+        "name": "French",
+        "grade": "100%"
+      },
+      {
+        "name": "Math",
+        "grade": "100%"
+      },
+      {
+        "name": "Science",
+        "grade": "91.7%"
+      },
+      {
+        "name": "Social Studies",
+        "grade": "100%"
+      },
+      {
+        "name": "Music",
+        "grade": "93.8%"
+      },
+      {
+        "name": "Gym",
+        "grade": "100%"
+      }
     ]
   },
   {
-    "year": "2020–2021",
+    "year": "2020\u20132021",
     "grade_level": 6,
     "overall_average": "98.67%",
     "top_subject": "English, Math, Science, Music, Gym, Shops",
-    "notes": "Placeholder for Grade 6 notes",
+    "notes": "",
     "subjects": [
-      { "name": "English", "grade": "100%" },
-      { "name": "French", "grade": "95%" },
-      { "name": "Math", "grade": "100%" },
-      { "name": "Science", "grade": "100%" },
-      { "name": "Social Studies", "grade": "91.7%" },
-      { "name": "Music", "grade": "100%" },
-      { "name": "Gym", "grade": "100%" },
-      { "name": "Woodwork", "grade": "100%" },
-      { "name": "Electronics", "grade": "100%" },
-      { "name": "Clothing", "grade": "100%" }
+      {
+        "name": "English",
+        "grade": "100%"
+      },
+      {
+        "name": "French",
+        "grade": "95%"
+      },
+      {
+        "name": "Math",
+        "grade": "100%"
+      },
+      {
+        "name": "Science",
+        "grade": "100%"
+      },
+      {
+        "name": "Social Studies",
+        "grade": "91.7%"
+      },
+      {
+        "name": "Music",
+        "grade": "100%"
+      },
+      {
+        "name": "Gym",
+        "grade": "100%"
+      },
+      {
+        "name": "Woodwork",
+        "grade": "100%"
+      },
+      {
+        "name": "Electronics",
+        "grade": "100%"
+      },
+      {
+        "name": "Clothing",
+        "grade": "100%"
+      }
     ]
   },
   {
-    "year": "2021–2022",
+    "year": "2021\u20132022",
     "grade_level": 7,
     "overall_average": "93.20%",
     "top_subject": "Math, Drama",
-    "notes": "Placeholder for Grade 7 notes",
+    "notes": "",
     "subjects": [
-      { "name": "English", "grade": "95%" },
-      { "name": "French", "grade": "95%" },
-      { "name": "Math", "grade": "96%" },
-      { "name": "Science", "grade": "95%" },
-      { "name": "Social Studies", "grade": "95%" },
-      { "name": "Music", "grade": "90%" },
-      { "name": "Gym", "grade": "87%" },
-      { "name": "Foods", "grade": "90%" },
-      { "name": "Drama", "grade": "96%" },
-      { "name": "Clothing", "grade": "93%" }
+      {
+        "name": "English",
+        "grade": "95%"
+      },
+      {
+        "name": "French",
+        "grade": "95%"
+      },
+      {
+        "name": "Math",
+        "grade": "96%"
+      },
+      {
+        "name": "Science",
+        "grade": "95%"
+      },
+      {
+        "name": "Social Studies",
+        "grade": "95%"
+      },
+      {
+        "name": "Music",
+        "grade": "90%"
+      },
+      {
+        "name": "Gym",
+        "grade": "87%"
+      },
+      {
+        "name": "Foods",
+        "grade": "90%"
+      },
+      {
+        "name": "Drama",
+        "grade": "96%"
+      },
+      {
+        "name": "Clothing",
+        "grade": "93%"
+      }
     ]
   },
   {
-    "year": "2022–2023",
+    "year": "2022\u20132023",
     "grade_level": 8,
     "overall_average": "93.80%",
     "top_subject": "Electronics",
-    "notes": "Placeholder for Grade 8 notes",
+    "notes": "",
     "subjects": [
-      { "name": "English", "grade": "85%" },
-      { "name": "French", "grade": "90%" },
-      { "name": "Math", "grade": "99%" },
-      { "name": "Science", "grade": "98%" },
-      { "name": "Social Studies", "grade": "86%" },
-      { "name": "Music", "grade": "95%" },
-      { "name": "Gym", "grade": "97%" },
-      { "name": "Foods", "grade": "90%" },
-      { "name": "Electronics", "grade": "100%" },
-      { "name": "Clothing", "grade": "98%" }
+      {
+        "name": "English",
+        "grade": "85%"
+      },
+      {
+        "name": "French",
+        "grade": "90%"
+      },
+      {
+        "name": "Math",
+        "grade": "99%"
+      },
+      {
+        "name": "Science",
+        "grade": "98%"
+      },
+      {
+        "name": "Social Studies",
+        "grade": "86%"
+      },
+      {
+        "name": "Music",
+        "grade": "95%"
+      },
+      {
+        "name": "Gym",
+        "grade": "97%"
+      },
+      {
+        "name": "Foods",
+        "grade": "90%"
+      },
+      {
+        "name": "Electronics",
+        "grade": "100%"
+      },
+      {
+        "name": "Clothing",
+        "grade": "98%"
+      }
     ]
   },
   {
-    "year": "2023–2024",
+    "year": "2023\u20132024",
     "grade_level": 9,
     "overall_average": "96.94%",
     "top_subject": "Band, Tech",
-    "notes": "Placeholder for Grade 9 notes",
+    "notes": "",
     "subjects": [
-      { "name": "Tech 15F", "grade": "100%" },
-      { "name": "Gym 10F", "grade": "97%" },
-      { "name": "Social Studies 10F", "grade": "95.5%" },
-      { "name": "French 10F", "grade": "97%" },
-      { "name": "Jazz Band 10S", "grade": "93%" },
-      { "name": "English 10F", "grade": "94%" },
-      { "name": "Concert Band 10S", "grade": "100%" },
-      { "name": "Math 10F", "grade": "98.5%" },
-      { "name": "Science 10F", "grade": "97%" }
-    ]
-  },
-  {
-    "year": "2024–2025",
-    "grade_level": 10,
-    "overall_average": "—",
-    "top_subject": "—",
-    "notes": "Placeholder for Grade 10 notes",
-    "subjects": [
-      { "name": "Computer Science", "grade": "—" },
-      { "name": "English", "grade": "—" },
-      { "name": "Biology", "grade": "—" },
-      { "name": "Chemistry", "grade": "—" },
-      { "name": "Physics", "grade": "—" },
-      { "name": "History", "grade": "—" },
-      { "name": "Foreign Language", "grade": "—" }
-    ]
-  },
-  {
-    "year": "2025–2026",
-    "grade_level": 11,
-    "overall_average": "—",
-    "top_subject": "—",
-    "notes": "Placeholder for Grade 11 notes",
-    "subjects": [
-      { "name": "Math", "grade": "—" },
-      { "name": "English", "grade": "—" },
-      { "name": "Biology", "grade": "—" },
-      { "name": "Chemistry", "grade": "—" },
-      { "name": "Physics", "grade": "—" },
-      { "name": "History", "grade": "—" },
-      { "name": "Foreign Language", "grade": "—" }
-    ]
-  },
-  {
-    "year": "2026–2027",
-    "grade_level": 12,
-    "overall_average": "—",
-    "top_subject": "—",
-    "notes": "Placeholder for Grade 12 notes",
-    "subjects": [
-      { "name": "Math", "grade": "—" },
-      { "name": "English", "grade": "—" },
-      { "name": "Biology", "grade": "—" },
-      { "name": "Chemistry", "grade": "—" },
-      { "name": "Physics", "grade": "—" },
-      { "name": "History", "grade": "—" },
-      { "name": "Foreign Language", "grade": "—" }
+      {
+        "name": "Tech 15F",
+        "grade": "100%"
+      },
+      {
+        "name": "Gym 10F",
+        "grade": "97%"
+      },
+      {
+        "name": "Social Studies 10F",
+        "grade": "95.5%"
+      },
+      {
+        "name": "French 10F",
+        "grade": "97%"
+      },
+      {
+        "name": "Jazz Band 10S",
+        "grade": "93%"
+      },
+      {
+        "name": "English 10F",
+        "grade": "94%"
+      },
+      {
+        "name": "Concert Band 10S",
+        "grade": "100%"
+      },
+      {
+        "name": "Math 10F",
+        "grade": "98.5%"
+      },
+      {
+        "name": "Science 10F",
+        "grade": "97%"
+      }
     ]
   }
 ]

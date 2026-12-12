@@ -3,22 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Personal bests in triathlon.">
-  <title>Personal Bests | Nolan Law</title>
-  <link rel="stylesheet" href="../../css/style.css">
+  <meta name="description" content="Recorded triathlon personal bests. Courses are not treated as identical.">
+  <meta name="theme-color" content="#0c0b09">
+  <title>Recorded bests | Nolan Law</title>
+  <script>(function(){try{var s=localStorage.getItem("nl-theme");document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/site.css">
 </head>
 <body>
-  <header id="site-header" class="site"></header>
-  <nav id="site-nav"></nav>
-  <main class="container">
-    <h1>Personal Bests</h1>
-    <p class="kicker">Customize this section to showcase your personal bests.</p>
-    <ul>
-      <li>Fastest Sprint Triathlon: 1:11:44.6 (St. Malo Triathlon, 2025)</li>
-      <li>Fastest Super Sprint: 38:30.7 (St. Malo Triathlon, 2024)</li>
-      <li>Fastest Duathlon: 34:54.5 (Riding Mountain Duathlon, 2023)</li>
-    </ul>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="eyebrow"><span>Triathlon</span></p>
+      <h1>Recorded bests</h1>
+      <p class="lede">These three lines were already on the site. They are kept as he recorded them. A faster clock time on a different course is listed underneath, not swapped in.</p>
+    </div>
+    <div class="wrap">
+      <div class="stat-row">
+        <div class="stat"><strong>1:11:44.6</strong><span>Fastest sprint triathlon he had listed: St. Malo, 2025.</span></div>
+        <div class="stat"><strong>38:30.7</strong><span>Fastest super sprint he had listed: St. Malo, 2024.</span></div>
+        <div class="stat"><strong>34:54.5</strong><span>Fastest duathlon he had listed: Riding Mountain Duathlon, 2023.</span></div>
+      </div>
+      <div class="callout" style="margin-top:1rem">
+        <strong>2026 Riding Mountain sprint: 1:07:44.</strong>
+        <p>750 m swim, 20 km bike, 5 km run, reported by the Brandon Sun. That is faster on the clock than the St. Malo sprint above. The courses are not the same, so this page does not relabel the 2025 line.</p>
+      </div>
+      <p>The 2025 log also has Riding Mountain sprint at 1:11:40.7, second place, which is a few seconds faster than the St. Malo line and was not the line he titled as the sprint best.</p>
+    </div>
   </main>
   <footer id="site-footer"></footer>
+  <script>window.SITE = {"root":"../../","section":"Sports","title":"Recorded bests"};</script>
+  <script src="../../js/layout.js"></script>
+  <script src="../../js/bg.js"></script>
+  <script src="../../js/main.js"></script>
 </body>
 </html>

@@ -3,21 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Printer-friendly résumé view.">
-  <title>Printable Résumé | Nolan Law</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <meta name="description" content="Printer-friendly résumé for Nolan Law.">
+  <meta name="theme-color" content="#0c0b09">
+  <title>Printable résumé | Nolan Law</title>
+  <script>(function(){try{var s=localStorage.getItem("nl-theme");document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css">
+  <style>
+    .sheet { max-width: 800px; }
+    .sheet h1 { font-size: 2.6rem; }
+    .sheet h2 { font-size: 1.25rem; margin-top: 1.2rem; border-bottom: 1px solid var(--line); padding-bottom: 0.2rem; }
+    @media print {
+      .sheet { max-width: none; }
+      body { font-size: 11pt; }
+    }
+  </style>
 </head>
 <body>
-  <header id="site-header" class="site"></header>
-  <nav id="site-nav"></nav>
-  <main class="container">
-    <h1>Printable Résumé</h1>
-    <p class="kicker">For PDF/printing.</p>
-<section class="card"><p>[Printer-friendly layout to be refined later.]</p></section>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" class="no-print" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <article class="wrap sheet page-head">
+      <h1>Nolan Law</h1>
+      <p>Oakbank, Manitoba · nolan.law@yahoo.com · instagram.com/nolanlaw22 · github.com/SirFloppyArms</p>
+      <p class="no-print"><button class="btn" type="button" onclick="window.print()">Print or save as PDF</button></p>
+      <h2>Education</h2>
+      <p>Grade 12, Collège Pierre-Elliott-Trudeau, French immersion, AP Calculus. Born October 2009. Accepted to direct-entry engineering at the University of Manitoba for fall 2027, leaning toward computer engineering.</p>
+      <h2>Triathlon — Windburn</h2>
+      <p>Runs team Instagram and Facebook. Coaches Joshua Malenchak and Dave Lipchen. Swim coach Kelsey Wog. Trains at Pan Am Pool, the University of Manitoba indoor track, and Starke Fitness. Plans to keep racing as an elite triathlete.</p>
+      <ul>
+        <li>2026: first draft-legal season. 2nd at Lott Creek (duathlon, seven seconds back). Podium at Echo Lake. 26th at Magog regionals. Won Riding Mountain sprint, 1:07:44. 2nd overall, provincial sprint championships. Overall sprint series. Manitoba Junior Provincial Athlete of the Year.</li>
+        <li>2026 nationals, Victoria: semifinal 19/26; B final 11/22 in 26:06; relay leg 26:14; Manitoba A 14/16.</li>
+        <li>2024: 2nd, Manitoba Summer Games. 10th, nationals B final.</li>
+      </ul>
+      <h2>Selected projects</h2>
+      <ul>
+        <li>Jarvis — local assistant on a Mac mini for calendar, reminders, email triage, and training, over iMessage, with a dashboard, self-tests, and a self-repair loop.</li>
+        <li>Double Fish AI — local chatbot for invited users, with an admin dashboard.</li>
+        <li>Windburn caption generator. Strava segment hunter. Website for BSE Welding Engineering Limited. Invoice generator for a family medical clinic.</li>
+      </ul>
+      <h2>Robotics and other</h2>
+      <p>VEX V5, CPET Double_Fish (31137C). Morris RoboRodeo, 5 Dec 2026: 7th, 4–4, semifinals. WCA 2025LAWN01, 3×3 single 25.70, no medals. Music alongside training.</p>
+    </article>
   </main>
   <footer id="site-footer"></footer>
-  <script>window.SITE = {"root":"../","section":"Résumé","title":"Printable Résumé"};</script>
+  <script>window.SITE = {"root":"../","section":"Résumé","title":"Printable résumé"};</script>
   <script src="../js/layout.js"></script>
+  <script src="../js/bg.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>

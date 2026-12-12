@@ -3,21 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Software-only directory.">
-  <title>Software Projects | Nolan Law</title>
-  <link rel="stylesheet" href="../../css/style.css">
+  <meta name="description" content="Software projects, listed on the main projects page.">
+  <meta name="theme-color" content="#0c0b09">
+  <title>Software | Nolan Law</title>
+  <script>(function(){try{var s=localStorage.getItem("nl-theme");document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/site.css">
 </head>
 <body>
-  <header id="site-header" class="site"></header>
-  <nav id="site-nav"></nav>
-  <main class="container">
-    <h1>Software Projects</h1>
-    <p class="kicker">Case studies, repos, live demos (where available).</p>
-<section class="card"><p>[List software projects with links to detail pages.]</p></section>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="eyebrow"><span>Projects</span></p>
+      <h1>Software</h1>
+      <p class="lede">Jarvis, Double Fish AI, the Windburn caption generator, Strava segment hunter, the BSE Welding site, and the clinic invoice generator are written up on the <a href="../index.html">projects page</a>.</p>
+    </div>
   </main>
   <footer id="site-footer"></footer>
-  <script>window.SITE = {"root":"../../","section":"Projects","title":"Software Projects"};</script>
+  <script>window.SITE = {"root":"../../","section":"Projects","title":"Software"};</script>
   <script src="../../js/layout.js"></script>
+  <script src="../../js/bg.js"></script>
   <script src="../../js/main.js"></script>
 </body>
 </html>

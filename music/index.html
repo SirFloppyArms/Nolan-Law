@@ -3,27 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bands/ensembles, repertoire, performances.">
+  <meta name="description" content="Nolan Law plays music alongside triathlon training. Ensemble lists are not published.">
+  <meta name="theme-color" content="#0c0b09">
   <title>Music | Nolan Law</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <script>(function(){try{var s=localStorage.getItem("nl-theme");document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
-  <header id="site-header" class="site"></header>
-  <nav id="site-nav"></nav>
-  <main class="container">
-    <h1>Music</h1>
-    <p class="kicker">Music hub.</p>
-
-<div class="grid cards">
-  <a class="card" href="bands/index.html"><h3>Bands & Ensembles</h3></a>
-  <a class="card" href="performances/index.html"><h3>Performances</h3></a>
-  <a class="card" href="repertoire.html"><h3>Repertoire</h3></a>
-</div>
-
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="eyebrow"><span>Music</span></p>
+      <h1>Music, beside the training.</h1>
+      <p class="lede">He plays music alongside triathlon training. The grade archive for 2023–24, grade 9, includes Concert Band 10S at 100% and Jazz Band 10S at 93%. An instrument is not named in the site or in a source used for this update.</p>
+    </div>
+    <div class="wrap card-grid">
+      <a class="card" href="bands/index.html"><span class="index">01</span><h3>Bands</h3><p>No ensemble roster is published.</p></a>
+      <a class="card" href="performances/index.html"><span class="index">02</span><h3>Performances</h3><p>No performance log is published.</p></a>
+      <a class="card" href="repertoire.html"><span class="index">03</span><h3>Repertoire</h3><p>No piece list is published.</p></a>
+    </div>
   </main>
   <footer id="site-footer"></footer>
   <script>window.SITE = {"root":"../","section":"Music","title":"Music"};</script>
   <script src="../js/layout.js"></script>
+  <script src="../js/bg.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>

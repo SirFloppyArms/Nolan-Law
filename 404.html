@@ -3,21 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Custom 404 page for GitHub Pages.">
-  <title>Not Found | Nolan Law</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="That page is not on Nolan Law’s site.">
+  <meta name="theme-color" content="#0c0b09">
+  <title>Not found | Nolan Law</title>
+  <script>
+    (function () {
+      var path = location.pathname;
+      var lower = path.toLowerCase();
+      var marker = "/nolan-law/";
+      var idx = lower.indexOf(marker);
+      var base = idx !== -1 ? path.slice(0, idx) + "/Nolan-Law/" : "/";
+      document.write('<base href="' + base + '">');
+      try {
+        var saved = localStorage.getItem("nl-theme");
+        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <header id="site-header" class="site"></header>
-  <nav id="site-nav"></nav>
-  <main class="container">
-    <h1>Not Found</h1>
-    <p class="kicker">Oops, that page doesn’t exist.</p>
-<section class="card"><p>Try the navigation above to find what you need.</p></section>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="eyebrow"><span>404</span></p>
+      <h1>That page is not here.</h1>
+      <p class="lede">The address does not match a page on this site. GitHub Pages keeps this file for missing URLs, including ones nested under the project path.</p>
+      <div class="hero-actions">
+        <a class="btn" href="index.html">Back home</a>
+        <a class="btn btn-ghost" href="search/index.html">Search</a>
+      </div>
+    </div>
   </main>
   <footer id="site-footer"></footer>
-  <script>window.SITE = {"root":"","section":"","title":"Not Found"};</script>
+  <script>window.SITE = {"root":"","section":"","title":"Not found"};</script>
   <script src="js/layout.js"></script>
+  <script src="js/bg.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

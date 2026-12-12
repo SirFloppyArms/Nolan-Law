@@ -3,260 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Comprehensive table of triathlon races.">
-  <title>Triathlon Results | Nolan Law</title>
-  <link rel="stylesheet" href="../../css/style.css">
-  <link rel="stylesheet" href="../../css/list.css">
+  <meta name="description" content="Triathlon and multisport results for Nolan Law.">
+  <meta name="theme-color" content="#0c0b09">
+  <title>Triathlon results | Nolan Law</title>
+  <script>(function(){try{var s=localStorage.getItem("nl-theme");document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/site.css">
 </head>
 <body>
-  <header id="site-header" class="site"></header>
-  <nav id="site-nav"></nav>
-
-  <main class="container">
-    <!-- Hero -->
-    <section class="results-hero">
-      <h1>Triathlon Results</h1>
-      <p class="kicker">Browse all my race performances — sortable, searchable, and with detailed stats for each event.</p>
-    </section>
-
-    <!-- Search -->
-    <input type="text" id="search-bar" placeholder="Search results..." class="search-bar">
-
-    <!-- Table -->
-    <table class="table" id="results-table">
-      <thead>
-        <tr>
-          <th data-index="0" class="sortable">Date</th>
-          <th data-index="1" class="sortable">Race Name</th>
-          <th data-index="2" class="sortable">Race Type</th>
-          <th data-index="3" class="sortable">Category</th>
-          <th data-index="4" class="sortable">Overall Time</th>
-          <th>Details</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-
-    <p class="small">Source: Personal archive</p>
-  </main>
-
-  <footer id="site-footer"></footer>
-
-  <!-- Modal -->
-  <div class="modal" id="details-modal">
-    <div class="modal-content">
-      <span class="close-btn" id="close-modal">&times;</span>
-      <h2 id="modal-title">Race Details</h2>
-      <table class="details-table" id="details-table"></table>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="eyebrow"><span>Triathlon</span></p>
+      <h1>Results</h1>
+      <p class="lede">The 2023–2025 rows are his own log. The 2026 Riding Mountain and Victoria rows were added from the Brandon Sun and Startline Timing. Races without a printed time stay on the <a href="index.html">season page</a> instead of this table.</p>
     </div>
-  </div>
-
-  <script>window.SITE = {"root":"../../","section":"Sports","title":"Triathlon Results"};</script>
+    <div class="wrap table-block">
+      <div class="toolbar">
+        <label>Filter <input data-filter type="search" placeholder="Race, place, year"></label>
+        <span class="meta" data-count aria-live="polite"></span>
+      </div>
+      <div data-table="triathlon"><p data-status>Loading results…</p></div>
+      <p class="meta">Open a row for splits. Courses are not the same distance, so a faster clock time is not automatically a personal best.</p>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script>window.SITE = {"root":"../../","section":"Sports","title":"Triathlon results"};</script>
   <script src="../../js/layout.js"></script>
+  <script src="../../js/bg.js"></script>
   <script src="../../js/main.js"></script>
-  <script>
-let raceData = [];
-
-async function loadResults() {
-  try {
-    // correct path from /sports/triathlon/results.html
-    const res = await fetch('../../assets/data/triathlon-results.json');
-    const data = await res.json();
-
-    // Sort by date (newest first). Use a safe fallback for missing/invalid dates.
-    const toDate = d => {
-      if (!d) return new Date(0);
-      const parsed = new Date(d);
-      return isNaN(parsed.getTime()) ? new Date(0) : parsed;
-    };
-    data.sort((a, b) => toDate(b.date) - toDate(a.date));
-
-    // store sorted data
-    raceData = data;
-
-    // render rows (index corresponds to raceData index)
-    const tbody = document.querySelector('#results-table tbody');
-    tbody.innerHTML = '';
-
-    raceData.forEach((race, index) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${race.date || '-'}</td>
-        <td>${race.event_name || '-'}</td>
-        <td>${race.type || '-'}</td>
-        <td>${race.distance_category || '-'}</td>
-        <td>${race.chip_time || '-'}</td>
-        <td><button data-index="${index}" class="view-details">View Details</button></td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    // Mark the Date header as sorted-desc by default so the arrow shows
-    const dateHeader = document.querySelector('th[data-index="0"]');
-    if (dateHeader) {
-      dateHeader.classList.remove('sorted-asc', 'sorted-desc');
-      dateHeader.classList.add('sorted-desc');
-    }
-
-    // attach detail buttons
-    document.querySelectorAll('.view-details').forEach(btn => {
-      btn.addEventListener('click', () => showDetails(parseInt(btn.dataset.index, 10)));
-    });
-
-  } catch (err) {
-    console.error('Error loading results:', err);
-  }
-}
-
-function showDetails(idx) {
-  const r = raceData[idx];
-  if (!r) return;
-
-  const discArray = Array.isArray(r.disciplines)
-    ? r.disciplines.map(d => String(d).trim()).filter(Boolean)
-    : (typeof r.disciplines === 'string'
-        ? r.disciplines.split(/\s*[-,]\s*/).map(d => d.trim()).filter(Boolean)
-        : []);
-
-  const counts = discArray.reduce((acc, d) => {
-    const k = d.toLowerCase();
-    acc[k] = (acc[k] || 0) + 1;
-    return acc;
-  }, {});
-
-  const occ = {};
-  const cap = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
-
-  const splitsShown = [];
-  const splitsObj = r.splits || {};
-
-  discArray.forEach(d => {
-    const key = d.toLowerCase();
-    occ[key] = (occ[key] || 0) + 1;
-
-    let label;
-    if (counts[key] > 1) {
-      label = `${cap(key)} ${occ[key]}`;
-    } else {
-      label = cap(key);
-    }
-
-    let value = undefined;
-    if (splitsObj.hasOwnProperty(key)) {
-      value = splitsObj[key];
-    } else {
-      const numKey = `${key}${occ[key]}`;
-      if (splitsObj.hasOwnProperty(numKey)) {
-        value = splitsObj[numKey];
-      } else {
-        const matchKey = Object.keys(splitsObj).find(k =>
-          k.toLowerCase().startsWith(key) && /\d+$/.test(k)
-        );
-        if (matchKey) value = splitsObj[matchKey];
-      }
-    }
-
-    splitsShown.push({ label, value: value ?? null });
-  });
-
-  const ordered = [
-    ["Event", r.event_name],
-    ["Category", r.distance_category || '-'],
-    ["Type", r.type || '-'],
-    ["Date", r.date || '-'],
-    ["Location", r.location || '-'],
-    ["Disciplines", discArray.length ? discArray.join(' - ') : '-']
-  ];
-
-  splitsShown.forEach(s => {
-    ordered.push([s.label, s.value ?? '-']);
-  });
-
-  ordered.push(["Overall Time", r.chip_time || '-']);
-  ordered.push(["Placement", r.overall_place || '-']);
-  if (r.notes) ordered.push(["Notes", r.notes]);
-
-  const detailsTable = document.getElementById('details-table');
-  detailsTable.innerHTML = '';
-  ordered.forEach(([label, value]) => {
-    if (value !== null && value !== undefined) {
-      const row = document.createElement('tr');
-      row.innerHTML = `<td>${label}</td><td>${value}</td>`;
-      detailsTable.appendChild(row);
-    }
-  });
-
-  document.getElementById('modal-title').textContent = r.event_name;
-  document.getElementById('details-modal').style.display = 'flex';
-}
-
-function addSearchFeature() {
-  const searchBar = document.getElementById('search-bar');
-  searchBar.addEventListener('input', () => {
-    const filter = searchBar.value.toLowerCase();
-    const rows = document.querySelectorAll('#results-table tbody tr');
-    rows.forEach(row => {
-      row.style.display = row.textContent.toLowerCase().includes(filter) ? '' : 'none';
-    });
-  });
-}
-
-function addSortingFeature() {
-  const headers = document.querySelectorAll('#results-table th.sortable');
-  headers.forEach(header => {
-    header.addEventListener('click', () => {
-      const index = parseInt(header.dataset.index, 10);
-      const tbody = document.querySelector('#results-table tbody');
-      const rows = Array.from(tbody.querySelectorAll('tr'));
-
-      const isAscending = !header.classList.contains('sorted-asc');
-      headers.forEach(h => h.classList.remove('sorted-asc', 'sorted-desc'));
-      header.classList.add(isAscending ? 'sorted-asc' : 'sorted-desc');
-
-      rows.sort((a, b) => {
-        let aText = a.children[index].textContent.trim();
-        let bText = b.children[index].textContent.trim();
-
-        if (index === 0) {
-          // Date column
-          const aDate = new Date(aText);
-          const bDate = new Date(bText);
-          // fallback for invalid dates
-          const aVal = isNaN(aDate.getTime()) ? 0 : aDate.getTime();
-          const bVal = isNaN(bDate.getTime()) ? 0 : bDate.getTime();
-          return isAscending ? aVal - bVal : bVal - aVal;
-        }
-        if (index === 4 && aText && bText) {
-          // Overall time column (mm:ss or hh:mm:ss)
-          const toSeconds = str => str.split(':').reduce((acc, v) => acc * 60 + Number(v), 0);
-          return isAscending
-            ? toSeconds(aText) - toSeconds(bText)
-            : toSeconds(bText) - toSeconds(aText);
-        }
-        return isAscending
-          ? aText.localeCompare(bText)
-          : bText.localeCompare(aText);
-      });
-
-      tbody.innerHTML = '';
-      rows.forEach(row => tbody.appendChild(row));
-    });
-  });
-}
-
-document.getElementById('close-modal').onclick = () => {
-  document.getElementById('details-modal').style.display = 'none';
-};
-window.onclick = e => {
-  if (e.target.id === 'details-modal') {
-    document.getElementById('details-modal').style.display = 'none';
-  }
-};
-
-loadResults().then(() => {
-  addSearchFeature();
-  addSortingFeature();
-});
-</script>
+  <script src="../../js/tables.js"></script>
 </body>
 </html>
