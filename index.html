@@ -3,72 +3,112 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Archive for Nolan Law — projects, academics, sports, music, achievements.">
-  <title>Home | Nolan Law</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/home.css">
+  <meta name="description" content="Nolan Law — grade 12 student in Oakbank, Manitoba, draft-legal triathlete, and builder of local software.">
+  <meta name="theme-color" content="#0c0b09">
+  <title>Nolan Law</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("nl-theme");
+        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <header id="site-header" class="site"></header>
-  <nav id="site-nav"></nav>
-
-  <main class="container home">
-    <!-- Hero -->
-<section class="hero">
-  <img src="assets/images/hero-placeholder.jpg" alt="Portrait of Nolan Law" class="hero-img">
-  <h1 class="hero-title">Hi, I’m Nolan Law</h1>
-  <p class="hero-sub">Student • Developer • Athlete • Musician</p>
-  <a href="about/index.html" class="btn-primary">Learn More About Me</a>
-</section>
-
-<!-- Intro -->
-<section class="intro">
-  <p>
-    Welcome to my <strong>Everything Site</strong> — a living archive of who I am and what I do. 
-    Here you’ll find my projects, academic progress, sports achievements, music journey, and more. 
-    It grows as I do, so come back anytime to see what’s new.
-  </p>
-</section>
-
-<!-- Featured Sections -->
-<section class="featured grid">
-  <a class="feature-card" href="projects/index.html">
-    <img src="assets/images/projects-placeholder.jpg" alt="Coding projects" class="feature-img">
-    <h2>Projects</h2>
-    <p>Explore my software experiments, coding challenges, and creative builds.</p>
-  </a>
-  <a class="feature-card" href="academics/index.html">
-    <img src="assets/images/academics-placeholder.jpg" alt="Academics section" class="feature-img">
-    <h2>Academics</h2>
-    <p>See my coursework, grades, and reflections on learning.</p>
-  </a>
-  <a class="feature-card" href="sports/index.html">
-    <img src="assets/images/sports-placeholder.jpg" alt="Sports section" class="feature-img">
-    <h2>Sports</h2>
-    <p>Track my triathlon times, refereeing experience, and badminton matches.</p>
-  </a>
-  <a class="feature-card" href="music/index.html">
-    <img src="assets/images/music-placeholder.jpg" alt="Music section" class="feature-img">
-    <h2>Music</h2>
-    <p>Dive into the bands I’ve played in, my repertoire, and performance logs.</p>
-  </a>
-</section>
-
-    <!-- Quick Links Grid -->
-    <section>
-      <h2 class="section-title">Explore More</h2>
-      <div class="grid cards">
-        <a class="card" href="about/index.html"><h3>About</h3><p>Bio, goals, values, media kit.</p></a>
-        <a class="card" href="resume/index.html"><h3>Résumé</h3><p>Concise overview with links.</p></a>
-        <a class="card" href="achievements/index.html"><h3>Achievements</h3><p>Awards, certifications, milestones.</p></a>
-        <a class="card" href="contact/index.html"><h3>Contact</h3><p>Say hi / collaboration inquiries.</p></a>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="wrap-wide hero">
+      <p class="eyebrow"><span>Oakbank, Manitoba</span><span>December 2026</span></p>
+      <h1>Nolan <em>Law</em></h1>
+      <p class="lede">Grade 12 at Collège Pierre-Elliott-Trudeau. First season of draft-legal triathlon with Windburn, and software he builds around the training.</p>
+      <div class="hero-actions">
+        <a class="btn" href="sports/triathlon/index.html">2026 racing <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="projects/index.html">Software</a>
       </div>
-    </section>
-  </main>
+      <div class="stat-row">
+        <div class="stat"><strong>1:07:44</strong><span>Riding Mountain sprint win, 15 Aug 2026</span></div>
+        <div class="stat"><strong>11th</strong><span>Men’s B final, nationals in Victoria</span></div>
+        <div class="stat"><strong>25.70</strong><span>WCA 3×3 single, Winnipeg</span></div>
+      </div>
+    </div>
 
+    <div class="wrap-wide section">
+      <p class="section-kicker">This season</p>
+      <h2 class="reveal">Draft-legal, and still in school.</h2>
+      <div class="ticker" tabindex="0" aria-label="2026 season highlights">
+        <a class="chip" href="sports/triathlon/index.html"><b>Lott Creek</b> 2nd, seven seconds</a>
+        <a class="chip" href="sports/triathlon/index.html"><b>Echo Lake</b> podium</a>
+        <a class="chip" href="sports/triathlon/index.html"><b>Magog</b> 26th at regionals</a>
+        <a class="chip" href="sports/triathlon/index.html"><b>Riding Mountain</b> 1:07:44</a>
+        <a class="chip" href="sports/triathlon/index.html"><b>Sprint provincials</b> 2nd overall</a>
+        <a class="chip" href="sports/triathlon/index.html"><b>Sprint series</b> overall</a>
+        <a class="chip" href="achievements/index.html"><b>Junior athlete</b> Manitoba</a>
+      </div>
+    </div>
+
+    <div class="wrap-wide section">
+      <p class="section-kicker">Work</p>
+      <div class="card-grid">
+        <a class="card span-6 reveal" href="projects/index.html#jarvis">
+          <span class="index">01 — Local AI</span>
+          <h3>Jarvis</h3>
+          <p>An always-on assistant on a Mac mini: calendar, reminders, email triage, and the training schedule, over iMessage.</p>
+          <span class="go">Open the project</span>
+        </a>
+        <a class="card span-6 reveal" href="projects/robotics/index.html">
+          <span class="index">02 — VEX V5</span>
+          <h3>Double Fish</h3>
+          <p>Team 31137C at Collège Pierre-Elliott-Trudeau. Semifinals at Manitoba’s first VEX V5 event.</p>
+          <span class="go">Robotics</span>
+        </a>
+        <a class="card reveal" href="sports/triathlon/index.html">
+          <span class="index">03</span>
+          <h3>Triathlon</h3>
+          <p>Windburn race team. Coaches Joshua Malenchak and Dave Lipchen. Swim coach Kelsey Wog.</p>
+          <span class="go">Season</span>
+        </a>
+        <a class="card reveal" href="sports/cubing/index.html">
+          <span class="index">04</span>
+          <h3>Speedcubing</h3>
+          <p>Two WCA competitions in Winnipeg. No podiums. Personal bests are on the profile.</p>
+          <span class="go">Times</span>
+        </a>
+        <a class="card reveal" href="academics/index.html">
+          <span class="index">05</span>
+          <h3>Academics</h3>
+          <p>French immersion, AP Calculus, and a direct-entry engineering seat at the University of Manitoba for fall 2027.</p>
+          <span class="go">School</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="wrap section">
+      <div class="split">
+        <div class="prose reveal">
+          <p class="section-kicker">Now</p>
+          <h2>Accepted for engineering. Still planning to race.</h2>
+          <p>Nolan was born in October 2009 and is from Oakbank. He is in grade 12, taking AP Calculus, and is leaning toward computer engineering. He plans to keep racing as an elite triathlete.</p>
+          <p>He also plays music alongside the training. Grade 9 included concert band and jazz band. Ensemble lists are not published yet.</p>
+          <p><a href="about/index.html">About</a> · <a href="resume/index.html">Résumé</a> · <a href="contact/index.html">Contact</a></p>
+        </div>
+        <blockquote class="quote reveal">
+          <p>“This is definitely one of the races I’ve wanted to take for a long time.”</p>
+          <footer>Nolan Law, after winning the Riding Mountain sprint. <a href="https://www.brandonsun.com/sports/2026/08/16/teammates-earn-rm-tri-crowns">Brandon Sun, 16 Aug 2026</a>.</footer>
+        </blockquote>
+      </div>
+    </div>
+  </main>
   <footer id="site-footer"></footer>
-  <script>window.SITE = {"root":"","section":"","title":"Home"};</script>
+  <script>window.SITE = {"root":"","section":"Home","title":"Home"};</script>
   <script src="js/layout.js"></script>
+  <script src="js/bg.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

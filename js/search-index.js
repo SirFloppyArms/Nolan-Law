@@ -1,0 +1,26 @@
+/* Client-side search index. Text only; no tracking. */
+window.SEARCH_INDEX = [
+  ["Home", "index.html", "Nolan Law, Oakbank, grade 12, triathlon, projects, music."],
+  ["About", "about/index.html", "Born October 2009. Collège Pierre-Elliott-Trudeau. French immersion. AP Calculus. University of Manitoba engineering 2027. Computer engineering. Windburn. Oakbank, Manitoba."],
+  ["Academics", "academics/index.html", "Grade 12. French immersion. AP Calculus. Direct-entry engineering. University of Manitoba. Fall 2027."],
+  ["Grades", "academics/grades/index.html", "Report cards grades 1 to 9. Averages. Concert band. Jazz band."],
+  ["Sports", "sports/index.html", "Triathlon, running, hockey, speedcubing."],
+  ["Triathlon", "sports/triathlon/index.html", "Windburn. Joshua Malenchak. Dave Lipchen. Kelsey Wog. Pan Am Pool. Draft-legal. 2026 season. Riding Mountain. Sprint series. Junior athlete."],
+  ["Triathlon results", "sports/triathlon/results.html", "Race results, splits, St. Malo, Birds Hill, Peace Garden, Riding Mountain, Victoria, nationals."],
+  ["Triathlon achievements", "sports/triathlon/achievements.html", "Podiums, Manitoba Summer Games, nationals, sprint series, provincial championships."],
+  ["Personal bests", "sports/triathlon/personal-bests.html", "Sprint 1:11:44.6 St. Malo. Super sprint 38:30.7. Duathlon 34:54.5. Riding Mountain 1:07:44."],
+  ["Running", "sports/running/index.html", "Winnipeg Police Service 5k. MEC. Run for Wishes. 2015 to 2019."],
+  ["Hockey", "sports/hockey/index.html", "Springfield Icehawks. Transcona Regents. St. Boniface Seals. Defenceman. Season stats."],
+  ["Hockey season stats", "sports/hockey/season-stats.html", "Games, goals, assists, team records."],
+  ["Speedcubing", "sports/cubing/index.html", "World Cube Association. WCA 2025LAWN01. Cube. Winnipeg Fall Afternoon 2025. Winnipeg Spring 2026. 3x3 25.70. 2x2 5.85. 4x4 1:40.98."],
+  ["Music", "music/index.html", "Concert band. Jazz band. Plays music alongside training."],
+  ["Projects", "projects/index.html", "Jarvis. Double Fish AI. Windburn caption generator. Strava segment hunter. BSE Welding. Invoice generator."],
+  ["Robotics", "projects/robotics/index.html", "VEX Double Fish. Team 31137C. Collège Pierre-Elliott-Trudeau. Morris RoboRodeo."],
+  ["Achievements", "achievements/index.html", "Timeline of racing, cubing, robotics, and school results that are on record."],
+  ["Résumé", "resume/index.html", "Education, triathlon, projects, robotics, music."],
+  ["Printable résumé", "resume/printable.html", "One-page résumé for printing."],
+  ["Contact", "contact/index.html", "Instagram nolanlaw22. Email. GitHub SirFloppyArms."],
+  ["Search", "search/index.html", "Search pages on this site."],
+  ["Accessibility", "accessibility.html", "Keyboard, contrast, reduced motion, screen readers."],
+  ["Privacy", "privacy.html", "No analytics. Theme stored on this device."]
+];

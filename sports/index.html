@@ -3,94 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Triathlon, running, and hockey.">
+  <meta name="description" content="Triathlon, running, hockey, and speedcubing.">
+  <meta name="theme-color" content="#0c0b09">
   <title>Sports | Nolan Law</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/hub.css">
+  <script>(function(){try{var s=localStorage.getItem("nl-theme");document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
-  <header id="site-header" class="site"></header>
-  <nav id="site-nav"></nav>
-
-  <main class="container">
-
-    <!-- Hero -->
-    <section class="hero">
-      <img src="../assets/images/sports-hero.jpg" alt="Sports photo" class="hero-img">
-      <h1 class="hero-title">Sports</h1>
-      <p class="hero-sub">Athletics are a huge part of my life — from endurance to team sports, each one pushes me to grow.</p>
-    </section>
-
-    <!-- Intro -->
-    <section class="intro">
-      <p>Here you’ll find an overview of the sports I’m most passionate about. Whether it’s competing in triathlons, building endurance through running, or officiating hockey, each sport represents a different challenge and growth opportunity.</p>
-    </section>
-
-    <!-- Feature Cards -->
-    <section class="grid featured">
-      <div class="feature-card">
-        <img src="../assets/images/triathlon-placeholder.jpg" alt="Triathlon" class="feature-img">
-        <h2>🏊‍♂️🚴‍♂️🏃 Triathlon</h2>
-        <p>Swim, bike, run — my race results, achievements, and personal bests.</p>
-        <a href="triathlon/index.html" class="btn-primary">Explore Triathlon</a>
-      </div>
-
-      <div class="feature-card">
-        <img src="../assets/images/running-placeholder.jpg" alt="Running" class="feature-img">
-        <h2>🏃 Running</h2>
-        <p>Tracking distance runs, training progress, and race times.</p>
-        <a href="running/index.html" class="btn-primary">Explore Running</a>
-      </div>
-
-      <div class="feature-card">
-        <img src="../assets/images/hockey-placeholder.jpg" alt="Hockey" class="feature-img">
-        <h2>🏒 Hockey</h2>
-        <p>My hockey journey, teams, and experiences on the ice.</p>
-        <a href="hockey/index.html" class="btn-primary">Explore Hockey</a>
-      </div>
-    </section>
-
-    <!-- Quick Stats -->
-    <section>
-      <h2 class="section-title">Sports Highlights</h2>
-      <div class="grid cards">
-        <div class="card">
-          <h3>Triathlons Completed</h3>
-          <p class="kicker" id="total-races">12+</p>
-        </div>
-        <div class="card">
-          <h3>Running Races</h3>
-          <p class="kicker">20+</p>
-        </div>
-        <div class="card">
-          <h3>Hockey Games Played</h3>
-          <p class="kicker">100+</p>
-        </div>
-      </div>
-    </section>
-
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="eyebrow"><span>Sports</span></p>
+      <h1>Four sports, one training week.</h1>
+      <p class="lede">Triathlon is the focus. Running, hockey, and speedcubing are on record here too. Counts that were not in the data files have been taken off the pages.</p>
+    </div>
+    <div class="wrap card-grid">
+      <a class="card span-6" href="triathlon/index.html">
+        <span class="index">Primary</span>
+        <h3>Triathlon</h3>
+        <p>Windburn, draft-legal racing, and the 2023–2026 result log.</p>
+        <span class="go">Open triathlon</span>
+      </a>
+      <a class="card span-6" href="cubing/index.html">
+        <span class="index">WCA 2025LAWN01</span>
+        <h3>Speedcubing</h3>
+        <p>Winnipeg Fall Afternoon 2025 and Winnipeg Spring 2026. No medals.</p>
+        <span class="go">Times</span>
+      </a>
+      <a class="card span-6" href="running/index.html">
+        <span class="index">2015–2019</span>
+        <h3>Running</h3>
+        <p>Eight road races from the archive, including a 3 km win in 2019.</p>
+        <span class="go">Race list</span>
+      </a>
+      <a class="card span-6" href="hockey/index.html">
+        <span class="index">Through 2024–25</span>
+        <h3>Hockey</h3>
+        <p>Season totals from Springfield, Transcona, and St. Boniface. The last logged season says it was the last one.</p>
+        <span class="go">Seasons</span>
+      </a>
+    </div>
   </main>
-
   <footer id="site-footer"></footer>
   <script>window.SITE = {"root":"../","section":"Sports","title":"Sports"};</script>
   <script src="../js/layout.js"></script>
+  <script src="../js/bg.js"></script>
   <script src="../js/main.js"></script>
 </body>
-<script>
-  document.addEventListener('DOMContentLoaded', async () => {
-    const el = document.getElementById('total-races');
-    if (!el) return;
-    el.textContent = '…';
-    try {
-      // correct path from /sports/index.html
-      const res = await fetch('../assets/data/triathlon-results.json');
-      const data = await res.json();
-      const triCount = data.length;
-      el.textContent = triCount;
-    } catch (err) {
-      console.error('Error loading triathlon count:', err);
-      el.textContent = '—';
-    }
-  });
-</script>
 </html>

@@ -1,32 +1,18 @@
+Nolan Law — personal site
+=========================
 
-Nolan's Everything Site — Phase 0 Scaffold
-==========================================
-Generated: 2025-09-01
+This is a static site. GitHub Pages serves the main branch from the repository root:
 
-What this includes
-------------------
-• Full folder structure matching the blueprint (placeholders only).
-• Empty page files (minimal comments) ready for real content.
-• Data skeletons in /assets/data with headers and empty JSON arrays.
-• Example slugs to show naming conventions.
-• .gitkeep files to preserve empty directories in Git.
+https://sirfloppyarms.github.io/Nolan-Law/
 
-Next steps
-----------
-1) Drop this entire folder into your GitHub repo (root).
-2) Commit with message: "foundation: add phase 0 scaffold".
-3) Start filling data CSV/JSON files; add proofs into /assets/docs.
-4) Replace example pages/slugs with your actual entries.
-5) (Optional) Create CHANGELOG later at /changelog.html.
+There is no build step. Editing HTML, CSS, JS, or the JSON files under assets/data
+and pushing to main publishes the site. 404.html is the project’s custom 404.
+Paths inside real pages are relative. The 404 page sets a base URL so styles
+still load when GitHub Pages keeps the missing address in the browser.
 
-Conventions
------------
-• Slugs: lowercase-with-hyphens
-• Dates: YYYY-MM-DD
-• Record IDs: date + slug (e.g., 2025-09-01-hello-world)
-
-Safety/Privacy
---------------
-Keep sensitive items in docs/ as needed and link selectively.
-
-— End —
+Content notes, December 2026
+----------------------------
+Grades 10–12 were empty placeholders and are not shown.
+A hockey game file that does not match the season log is not shown.
+Music ensemble, repertoire, and performance lists are unpublished.
+Phase 0 example project and ensemble pages are marked as examples.

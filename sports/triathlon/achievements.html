@@ -3,70 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Triathlon training notes and achievements.">
-  <title>Triathlon Training | Nolan Law</title>
-  <link rel="stylesheet" href="../../css/style.css">
-  <style>
-    /* Achievements styling */
-    .achievements-list {
-      list-style: none;
-      padding: 0;
-      margin: 1.5em 0;
-    }
-    .achievements-list li {
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, #14182a, #0f1220);
-      border: 1px solid #20263f;
-      box-shadow: var(--shadow);
-    }
-    .achievements-list strong {
-      color: var(--accent);
-    }
-  </style>
+  <meta name="description" content="Triathlon podiums and season awards on record for Nolan Law.">
+  <meta name="theme-color" content="#0c0b09">
+  <title>Triathlon achievements | Nolan Law</title>
+  <script>(function(){try{var s=localStorage.getItem("nl-theme");document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/site.css">
 </head>
 <body>
-  <header id="site-header" class="site"></header>
-  <nav id="site-nav"></nav>
-  <main class="container">
-    <h1>Triathlon Training</h1>
-    <p class="kicker">Add if desired.</p>
-    <section class="card"><p>[Weekly summaries, key sessions.]</p></section>
-
-    <h1>Achievements</h1>
-    <p class="kicker">Highlights from my triathlon journey.</p>
-    <ul id="achievements-list" class="achievements-list"></ul>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="eyebrow"><span>Triathlon</span></p>
+      <h1>Podiums and titles</h1>
+      <p class="lede">Wins and podium places from his result log, plus the 2026 titles. Anything without a place number is described that way on purpose.</p>
+    </div>
+    <div class="wrap">
+      <ul class="timeline" id="podium-list">
+        <li><span class="when">2026</span><div><h3>Manitoba Junior Provincial Athlete of the Year</h3><p>From his season record. Triathlon Manitoba’s public awards page still listed Turk Dingwall in that category when this site was updated.</p></div></li>
+        <li><span class="when">2026</span><div><h3>Overall sprint series</h3><p>His 2026 series title. The provincial awards page lists him with Megan Van Heyst under Sprint Series Overall, without a year on that block.</p></div></li>
+        <li><span class="when">2026</span><div><h3>Riding Mountain sprint</h3><p>1st, 1:07:44. Brandon Sun, 16 August 2026.</p></div></li>
+        <li><span class="when">2026</span><div><h3>Provincial sprint championships</h3><p>2nd overall, all ages. The event name is not confirmed on a public results sheet.</p></div></li>
+        <li><span class="when">2026</span><div><h3>Lott Creek</h3><p>2nd overall, seven seconds back, raced as a duathlon. See the season page for what each source does and does not confirm.</p></div></li>
+        <li><span class="when">2026</span><div><h3>Echo Lake</h3><p>A podium. Place and time are not published here.</p></div></li>
+        <li><span class="when">2024</span><div><h3>Manitoba Summer Games</h3><p>2nd. Also in the result log: 48:35.0 on 15 August 2024.</p></div></li>
+        <li><span class="when">2024</span><div><h3>Nationals, B final</h3><p>10th, from his season record. A timing sheet for that final was not found for this update.</p></div></li>
+      </ul>
+      <div id="from-log"></div>
+    </div>
   </main>
   <footer id="site-footer"></footer>
-
-  <script>window.SITE = {"root":"../../","section":"Sports","title":"Triathlon Training"};</script>
+  <script>window.SITE = {"root":"../../","section":"Sports","title":"Triathlon achievements"};</script>
   <script src="../../js/layout.js"></script>
+  <script src="../../js/bg.js"></script>
   <script src="../../js/main.js"></script>
   <script>
-    async function loadAchievements() {
-      try {
-        const res = await fetch('../../assets/data/triathlon-achievements.json');
-        const achievements = await res.json();
-
-        const list = document.getElementById('achievements-list');
-        list.innerHTML = '';
-
-        achievements
-          .sort((a, b) => b.year - a.year) // newest first
-          .forEach(item => {
-            const li = document.createElement('li');
-            li.innerHTML = `
-              <strong>${item.placement}</strong> — ${item.event} (${item.year}, ${item.category})
-            `;
-            list.appendChild(li);
-          });
-      } catch (err) {
-        console.error('Error loading achievements:', err);
-      }
-    }
-
-    loadAchievements();
+    (function () {
+      const root = (window.SITE && window.SITE.root) || "";
+      fetch(root + "assets/data/triathlon-results.json").then((r) => r.json()).then((rows) => {
+        const list = document.createElement("ul");
+        list.className = "timeline";
+        const head = document.createElement("h2");
+        head.textContent = "Top three in the result log";
+        head.style.marginTop = "2rem";
+        rows.filter((row) => /^(1st|2nd|3rd)\b/i.test(row.overall_place || "")).sort((a, b) => String(b.date).localeCompare(String(a.date))).forEach((row) => {
+          const li = document.createElement("li");
+          const when = document.createElement("span");
+          when.className = "when";
+          when.textContent = String(row.date || "").slice(0, 4);
+          const div = document.createElement("div");
+          const h3 = document.createElement("h3");
+          h3.textContent = `${row.overall_place} — ${row.event_name}`;
+          const p = document.createElement("p");
+          const bits = [row.distance_category || row.type || "", row.chip_time || "time not in the log"];
+          if (row.notes) bits.push(row.notes);
+          p.textContent = bits.filter(Boolean).join(" · ");
+          div.append(h3, p);
+          li.append(when, div);
+          list.appendChild(li);
+        });
+        const mount = document.getElementById("from-log");
+        mount.appendChild(head);
+        mount.appendChild(list);
+      }).catch(() => {});
+    })();
   </script>
 </body>
 </html>

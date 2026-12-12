@@ -3,26 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="All projects with filters by year, tech, and status (later).">
+  <meta name="description" content="Software Nolan Law has built: local assistants, team tools, and client sites.">
+  <meta name="theme-color" content="#0c0b09">
   <title>Projects | Nolan Law</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <script>(function(){try{var s=localStorage.getItem("nl-theme");document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
-  <header id="site-header" class="site"></header>
-  <nav id="site-nav"></nav>
-  <main class="container">
-    <h1>Projects</h1>
-    <p class="kicker">Overview of software & creative work.</p>
-
-<div class="grid cards">
-  <a class="card" href="software/index.html"><h3>Software</h3><p>Apps, tools, experiments.</p></a>
-  <a class="card" href="creative/index.html"><h3>Creative</h3><p>Design, media, other builds.</p></a>
-</div>
-
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="eyebrow"><span>Projects</span></p>
+      <h1>Software that stays local.</h1>
+      <p class="lede">Six projects are on the record. Stacks, repos, and live URLs are not listed where they were never written down. Example project pages from the old scaffold are not real work.</p>
+    </div>
+    <div class="wrap" style="display:grid;gap:0.9rem">
+      <article class="panel" id="jarvis">
+        <p class="section-kicker">01</p>
+        <h2>Jarvis</h2>
+        <p>A local, always-on AI personal assistant on his Mac mini. It manages his calendar, reminders, email triage, and training schedule over iMessage. It has a control dashboard, self-tests, and a self-repair loop.</p>
+      </article>
+      <article class="panel" id="double-fish-ai">
+        <p class="section-kicker">02</p>
+        <h2>Double Fish AI</h2>
+        <p>A local AI chatbot he hosts for invited users, with an admin dashboard.</p>
+      </article>
+      <article class="panel" id="windburn-captions">
+        <p class="section-kicker">03</p>
+        <h2>Windburn caption generator</h2>
+        <p>A local AI tool that writes Instagram captions for the Windburn team in the team’s house style.</p>
+      </article>
+      <article class="panel" id="strava">
+        <p class="section-kicker">04</p>
+        <h2>Strava segment hunter</h2>
+        <p>A project under this name. A description of what it does was not in the notes, so none is added here.</p>
+      </article>
+      <article class="panel" id="bse">
+        <p class="section-kicker">05</p>
+        <h2>BSE Welding Engineering Limited</h2>
+        <p>The website for BSE Welding Engineering Limited.</p>
+      </article>
+      <article class="panel" id="invoices">
+        <p class="section-kicker">06</p>
+        <h2>Clinic invoice generator</h2>
+        <p>An invoice generator used to bill doctors at a family medical clinic.</p>
+      </article>
+      <a class="card" href="robotics/index.html">
+        <span class="index">Team, not an app</span>
+        <h2>Double Fish robotics</h2>
+        <p>VEX V5 team 31137C. Competition result from December 2026.</p>
+        <span class="go">Open robotics</span>
+      </a>
+    </div>
   </main>
   <footer id="site-footer"></footer>
   <script>window.SITE = {"root":"../","section":"Projects","title":"Projects"};</script>
   <script src="../js/layout.js"></script>
+  <script src="../js/bg.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>
